@@ -2,6 +2,7 @@ const button = document.getElementById("generate-btn");
 const complaintBox = document.getElementById("complaint");
 const replyBox = document.getElementById("reply");
 const copyButton = document.getElementById("copy-btn");
+const toneSelect = document.getElementById("tone");
 
 button.addEventListener("click", async function () {
   button.disabled = true;
@@ -13,7 +14,7 @@ button.addEventListener("click", async function () {
     const response = await fetch("/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ complaint: complaintBox.value })
+      body: JSON.stringify({ complaint: complaintBox.value, tone: toneSelect.value })
     });
 
     const data = await response.json();
