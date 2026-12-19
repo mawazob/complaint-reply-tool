@@ -14,6 +14,16 @@ A web app that turns a customer complaint into a polite, professional reply draf
 
 The reply thanks the customer, acknowledges the issue, apologises without blaming anyone, offers one clear next step, and avoids over-promising. Where it needs a detail it doesn't have (like a customer name), it leaves a placeholder such as [customer name].
 
+### Examples
+
+**Customer worried about a scam**
+
+<img src="screenshots/mpesa-scam-worry.png" alt="Reply to a customer who suspects a scam" width="500">
+
+**Very short tone**
+
+<img src="screenshots/tone-very-short.png" alt="Very short tone example" width="500">
+
 ### Built with
 
 - Python and Flask (backend)
