@@ -4,49 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Complaint Reply Tool</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>Complaint Reply Tool</h1>
-  <p>Paste a customer complaint below and get a professional reply draft.</p>
+  <div class="container">
+    <h1>Complaint Reply Tool</h1>
+    <p>Paste a customer complaint below and get a professional reply draft.</p>
 
-  <textarea id="complaint" rows="8" cols="60" placeholder="Paste the complaint here..."></textarea>
-  <br><br>
-  <button id="generate-btn">Generate Reply</button>
+    <textarea id="complaint" rows="8" placeholder="Paste the complaint here..."></textarea>
+    <button id="generate-btn">Generate Reply</button>
 
-  <h2>Draft reply</h2>
-  <div id="reply" style="white-space: pre-wrap;"></div>
+    <h2>Draft reply</h2>
+    <div id="reply"></div>
+    <button id="copy-btn" style="display: none;">Copy reply</button>
+  </div>
 
-  <script>
-    const button = document.getElementById("generate-btn");
-    const complaintBox = document.getElementById("complaint");
-    const replyBox = document.getElementById("reply");
-
-    button.addEventListener("click", async function () {
-      button.disabled = true;
-      button.textContent = "Generating...";
-      replyBox.textContent = "";
-
-      try {
-        const response = await fetch("/generate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ complaint: complaintBox.value })
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-          replyBox.textContent = data.reply;
-        } else {
-          replyBox.textContent = data.error;
-        }
-      } catch (error) {
-        replyBox.textContent = "Something went wrong. Please try again.";
-      }
-
-      button.disabled = false;
-      button.textContent = "Generate Reply";
-    });
-  </script>
+  <script src="/static/script.js"></script>
 </body>
 </html>
